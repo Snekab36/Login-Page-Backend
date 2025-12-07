@@ -28,6 +28,9 @@ app.post("/login", (req, res) => {
 
   return res.status(401).json({ message: "Invalid email or password" });
 });
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log("Server running on " + PORT));
+
 
 // Start Server
 app.listen(5000, () => {
