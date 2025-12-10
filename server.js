@@ -10,29 +10,21 @@ app.use(bodyParser.json());
 
 // Mock User (Static Credential)
 const USER = {
-  email: "test@example.com",
-  password: "123456"
+  email: process.env.USER_EMAIL,
+  password: process.env.USER_PASSWORD,
 };
+
 
 // Login API
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
-  if (!email || !password) {
-    return res.status(400).json({ message: "All fields are required" });
+  if (!email || password !== USER.password || email !== USER.email) {
+    return res.status(401).json({ message: "Invalid email or password" });
   }
 
-  if (email === USER.email && password === USER.password) {
-    return res.json({ message: "Login successful", token: "dummy_token_123" });
-  }
-
-  return res.status(401).json({ message: "Invalid email or password" });
+  res.json({ message: "Login successful", token: "dummy_token_123" });
 });
+
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log("Server running on " + PORT));
-
-
-// Start Server
-app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
-});
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
